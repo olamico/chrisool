@@ -12,12 +12,12 @@ import {
 const Contact = () => {
   const [status, setStatus] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     setStatus("Submitting...");
+    // The message changes to "Thank you" shortly after click
     setTimeout(() => {
       setStatus("Thank you! Our team will contact you within 48 hours.");
-    }, 1500);
+    }, 2000);
   };
 
   const inputStyles =
@@ -40,16 +40,27 @@ const Contact = () => {
               Fill this form and our team will contact you within 48 hours.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              action="https://formsubmit.co/olamico.om@gmail.com"
+              method="POST"
+              className="space-y-4"
+            >
+              {/* FormSubmit Configuration */}
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"
+                  name="Full Name" // Name attribute is required
                   placeholder="Your full name"
                   required
                   className={inputStyles}
                 />
                 <input
                   type="email"
+                  name="Email"
                   placeholder="Email address"
                   required
                   className={inputStyles}
@@ -58,12 +69,15 @@ const Contact = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="tel"
+                  name="Phone Number"
                   placeholder="Phone number"
                   required
                   className={inputStyles}
                 />
                 <select
+                  name="Interested Course"
                   className={inputStyles + " appearance-none cursor-pointer"}
+                  required
                 >
                   <option value="" className="bg-slate-900">
                     Choose a course
@@ -76,18 +90,25 @@ const Contact = () => {
                 </select>
               </div>
               <textarea
+                name="Message"
                 rows="4"
                 placeholder="Message (optional)"
                 className={inputStyles}
               ></textarea>
+
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-blue-600/20"
               >
                 Request Info <Send size={18} />
               </button>
+
               {status && (
-                <p className="text-blue-400 text-sm mt-4 italic">{status}</p>
+                <div className="mt-4 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
+                  <p className="text-blue-400 text-sm italic text-center animate-pulse">
+                    {status}
+                  </p>
+                </div>
               )}
             </form>
           </div>
@@ -95,14 +116,12 @@ const Contact = () => {
           {/* Info Side */}
           <div className="flex flex-col justify-between space-y-10 lg:pl-12 lg:border-l border-slate-800">
             <div className="space-y-8">
-              {/* Addresses Section */}
               <div>
                 <h4 className="flex items-center gap-2 text-white font-bold text-lg mb-6">
                   <MapPin size={20} className="text-blue-500" /> Our Offices
                 </h4>
 
                 <div className="space-y-6">
-                  {/* Location 1 */}
                   <div className="group">
                     <p className="text-blue-500 font-mono text-[10px] uppercase tracking-[0.2em] mb-1">
                       Location I
@@ -112,7 +131,6 @@ const Contact = () => {
                     </p>
                   </div>
 
-                  {/* Location 2 */}
                   <div className="group">
                     <p className="text-emerald-500 font-mono text-[10px] uppercase tracking-[0.2em] mb-1">
                       Location II
@@ -124,7 +142,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Restored Phone Numbers */}
               <div className="pt-6 border-t border-slate-800/50">
                 <h4 className="flex items-center gap-2 text-white font-bold text-lg mb-4">
                   <Phone size={20} className="text-blue-500" /> Call or WhatsApp
@@ -133,13 +150,12 @@ const Contact = () => {
                   <p className="text-2xl text-white font-bold tracking-tight">
                     08133811146
                   </p>
-                  <p className="text-2xl text-white  tracking-tight font-bold">
+                  <p className="text-2xl text-white tracking-tight font-bold">
                     08067952729
                   </p>
                 </div>
               </div>
 
-              {/* Opening Hours */}
               <div>
                 <h4 className="flex items-center gap-2 text-white font-bold text-lg mb-2">
                   <Clock size={20} className="text-blue-500" /> Opening hours

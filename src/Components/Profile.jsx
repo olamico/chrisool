@@ -1,6 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 const Profile = () => {
+  // Ensures the page starts at the top when navigating from another page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const team = [
     {
       name: "Kayode Christian",
@@ -25,6 +30,9 @@ const Profile = () => {
             Technical Leadership
           </h2>
           <div className="h-px w-20 bg-slate-700 mx-auto"></div>
+          <p className="mt-8 text-slate-400 text-lg">
+            Meet the visionaries driving innovation at Chrisool Tech.
+          </p>
         </header>
 
         <div className="space-y-16">
@@ -39,7 +47,7 @@ const Profile = () => {
                 <img
                   src={member.img}
                   alt={member.name}
-                  className="relative w-48 h-48 md:w-56 md:h-64 object-cover object-top rounded-2xl border border-slate-800 transition-all duration-500 group-hover:border-slate-600 shadow-2xl"
+                  className="relative w-48 h-48 md:w-56 md:h-64 object-cover object-top rounded-2xl border border-slate-800 transition-all duration-500 group-hover:border-slate-600 shadow-2xl bg-slate-900"
                 />
               </div>
 
@@ -53,7 +61,7 @@ const Profile = () => {
                 </p>
 
                 {/* Decorative Quote Mark */}
-                <div className="text-4xl text-slate-700 font-serif leading-none mb-[-15px] select-none">
+                <div className="text-5xl text-blue-500/20 font-serif leading-none mb-[-20px] select-none">
                   “
                 </div>
 
