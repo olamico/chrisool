@@ -1,5 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+// FIXED: Changed "React-Router-dom" to "react-router-dom" (lowercase)
+import { Link } from "react-router-dom";
 
 const Services = () => {
   const courses = [
@@ -8,9 +10,7 @@ const Services = () => {
       stack: "HTML • CSS • JavaScript • React",
       description:
         "Master the art of building fast, interactive, and responsive websites. From basic structure to complex state management, we turn you into a production-ready developer.",
-      // Reliable Code/Development Image
-      image:
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000",
       accent: "from-blue-600/30",
     },
     {
@@ -18,9 +18,7 @@ const Services = () => {
       stack: "Python • Pandas • SQL • Viz",
       description:
         "Unlock the power of data. Learn how to scrape, clean, and analyze complex datasets to reveal trends and make informed business decisions using industry-leading tools.",
-      // Reliable Data/Dashboard Image
-      image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000",
       accent: "from-orange-600/30",
     },
     {
@@ -28,9 +26,7 @@ const Services = () => {
       stack: "Figma • Prototyping • User Research",
       description:
         "Design with purpose. Learn the psychological principles behind great interfaces and master Figma to create high-fidelity prototypes that users love.",
-      // FIXED: New highly reliable Design/Figma Image
-      image:
-        "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=1000",
+      image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=1000",
       accent: "from-emerald-600/30",
     },
   ];
@@ -69,9 +65,7 @@ const Services = () => {
                   loading="lazy"
                   className="w-full h-[300px] md:h-[450px] object-cover transition-transform duration-1000 group-hover:scale-105"
                   onError={(e) => {
-                    // Fallback if image fails again
-                    e.target.src =
-                      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop";
+                    e.target.src = "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop";
                   }}
                 />
               </div>
@@ -89,12 +83,13 @@ const Services = () => {
                 </p>
 
                 <div className="flex items-center gap-6">
-                  <a
-                    href="#enroll"
+                  {/* FIXED: Link used correctly to go to the contact page */}
+                  <Link 
+                    to="/contact"
                     className="px-10 py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-500 transition-all duration-300"
                   >
                     Enroll Now
-                  </a>
+                  </Link>
                   <a
                     href="#"
                     className="flex items-center gap-2 text-white font-semibold hover:text-blue-400 transition-colors"
